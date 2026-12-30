@@ -1,0 +1,238 @@
+{
+  "schema": "biodata-passport/report/1",
+  "version": "1.0.0",
+  "ruleset": "sample-sheet/1.0",
+  "input": {
+    "sha256": "bd1bbee2d9c70a5baa1128f45da396ab20655d69f83650eccb02f14383744f39",
+    "bytes": 1095
+  },
+  "status": "BLOCK",
+  "summary": {
+    "records": 22,
+    "distinctSamples": 20,
+    "batches": 3,
+    "assays": 2,
+    "splitCounts": {
+      "train": 7,
+      "validation": 7,
+      "test": 8,
+      "unknown": 0
+    },
+    "blockers": 7,
+    "reviews": 0
+  },
+  "columns": {
+    "provided": [
+      "sample_id",
+      "batch_id",
+      "assay",
+      "unit",
+      "split",
+      "group_id",
+      "specimen_id"
+    ],
+    "ignored": 0,
+    "presentValues": {
+      "sample_id": 21,
+      "batch_id": 21,
+      "assay": 22,
+      "unit": 22,
+      "split": 22,
+      "group_id": 22,
+      "specimen_id": 22,
+      "patient_id": null,
+      "donor_id": null,
+      "subject_id": null,
+      "participant_id": null
+    }
+  },
+  "linkage": {
+    "fields": [
+      "sample_id",
+      "group_id",
+      "specimen_id"
+    ],
+    "evaluable": true,
+    "sampleOnlyMixed": 0,
+    "mixedComponents": 3,
+    "recordsInMixedComponents": 7,
+    "testLinkedToTrain": 2,
+    "components": [
+      {
+        "records": {
+          "train": [
+            2
+          ],
+          "validation": [
+            9
+          ],
+          "test": [
+            16
+          ],
+          "unknown": []
+        },
+        "edges": [
+          {
+            "from": 2,
+            "to": 9,
+            "field": "group_id"
+          },
+          {
+            "from": 9,
+            "to": 16,
+            "field": "specimen_id"
+          }
+        ]
+      },
+      {
+        "records": {
+          "train": [
+            4
+          ],
+          "validation": [],
+          "test": [
+            18
+          ],
+          "unknown": []
+        },
+        "edges": [
+          {
+            "from": 4,
+            "to": 18,
+            "field": "group_id"
+          }
+        ]
+      },
+      {
+        "records": {
+          "train": [],
+          "validation": [
+            11
+          ],
+          "test": [
+            17
+          ],
+          "unknown": []
+        },
+        "edges": [
+          {
+            "from": 11,
+            "to": 17,
+            "field": "specimen_id"
+          }
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "code": "REQUIRED_VALUE",
+      "level": "block",
+      "field": "sample_id",
+      "title": "Missing sample_id",
+      "action": "Recover the value from the source. Leave unresolved records out of training.",
+      "records": [
+        7
+      ]
+    },
+    {
+      "code": "REQUIRED_VALUE",
+      "level": "block",
+      "field": "batch_id",
+      "title": "Missing batch_id",
+      "action": "Recover the value from the source. Leave unresolved records out of training.",
+      "records": [
+        12
+      ]
+    },
+    {
+      "code": "DUPLICATE_RECORD",
+      "level": "block",
+      "field": "sample_id",
+      "title": "Repeated record",
+      "action": "Confirm the source export. Avoid weighting a repeated observation twice.",
+      "records": [
+        20,
+        23
+      ]
+    },
+    {
+      "code": "UNIT_CONFLICT",
+      "level": "block",
+      "field": "unit",
+      "title": "Mixed units in one assay",
+      "action": "Check the source scale and transformation history before comparing values. No conversion was applied.",
+      "records": [
+        2,
+        5,
+        6,
+        8,
+        9,
+        10,
+        13,
+        15,
+        16,
+        19,
+        20,
+        21,
+        23
+      ],
+      "unitGroups": [
+        [
+          2,
+          5,
+          6,
+          8,
+          9,
+          10,
+          13,
+          16,
+          19,
+          20,
+          21,
+          23
+        ],
+        [
+          15
+        ]
+      ]
+    },
+    {
+      "code": "SPLIT_LINK",
+      "level": "block",
+      "field": null,
+      "title": "Linked records span splits",
+      "action": "Review the source links. Allocate connected records together before fitting and reserve a fresh holdout if exposed.",
+      "records": [
+        2,
+        9,
+        16
+      ],
+      "component": 1
+    },
+    {
+      "code": "SPLIT_LINK",
+      "level": "block",
+      "field": null,
+      "title": "Linked records span splits",
+      "action": "Review the source links. Allocate connected records together before fitting and reserve a fresh holdout if exposed.",
+      "records": [
+        4,
+        18
+      ],
+      "component": 2
+    },
+    {
+      "code": "SPLIT_LINK",
+      "level": "block",
+      "field": null,
+      "title": "Linked records span splits",
+      "action": "Review the source links. Allocate connected records together before fitting and reserve a fresh holdout if exposed.",
+      "records": [
+        11,
+        17
+      ],
+      "component": 3
+    }
+  ]
+}

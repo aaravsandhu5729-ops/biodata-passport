@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BioData Passport v1 manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "ruleset",
+    "status",
+    "input",
+    "artifacts"
+  ],
+  "properties": {
+    "schema": {
+      "const": "biodata-passport/manifest/1"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "ruleset": {
+      "const": "sample-sheet/1.0"
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "REVIEW",
+        "BLOCK"
+      ]
+    },
+    "input": {
+      "$ref": "#/$defs/fingerprint"
+    },
+    "artifacts": {
+      "type": "object",
+      "required": [
+        "report.json",
+        "dataset-card.md"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "report.json": {
+          "$ref": "#/$defs/fingerprint"
+        },
+        "dataset-card.md": {
+          "$ref": "#/$defs/fingerprint"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "fingerprint": {
+      "type": "object",
+      "required": [
+        "sha256",
+        "bytes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>BioData Passport · Sample sheet audit</title>
+  <link rel="stylesheet" href="src/style.css">
+  <script src="src/passport.js" defer></script>
+  <script src="src/demo.js" defer></script>
+  <script src="src/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to audit</a>
+<header><div class="wrap nav">
+  <div class="brand">
+    <svg aria-hidden="true" width="37" height="37" viewBox="0 0 40 40" fill="none">
+      <path d="M11 9 29 20 11 31" stroke="#493abb" stroke-width="5.5" stroke-linejoin="round"/>
+      <circle cx="11" cy="9" r="7.4" fill="#493abb"/><circle cx="29" cy="20" r="7.4" fill="#493abb"/>
+      <circle cx="11" cy="31" r="7.4" fill="#007f71"/><circle cx="29" cy="20" r="2.4" fill="white"/>
+    </svg>BioData Passport
+  </div>
+  <div class="navlinks">
+    <span class="lock"><svg width="16" height="18" aria-hidden="true" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M4 8V5a4 4 0 0 1 8 0v3M8 11v3"/></svg>Runs locally</span>
+    <button id="help" aria-haspopup="dialog">CSV guide</button>
+  </div>
+</div></header>
+<main class="wrap" id="main">
+  <div class="heading">
+    <div><h1>Sample sheet audit</h1><p id="meta">Choose a fictional CSV or explore an example.</p></div>
+    <div class="controls">
+      <div role="group" aria-label="Fictional examples" class="switch">
+        <button id="original" aria-pressed="false">Example</button>
+        <button id="revision" aria-pressed="false">Reviewed</button>
+      </div>
+      <button id="open" class="primary"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12V2m-4 4 4-4 4 4M3 12v4q0 1 2 1h10q2 0 2-1v-4"/></svg>Open CSV</button>
+      <input hidden type="file" id="file" accept=".csv,text/csv" aria-label="Select local sample CSV">
+    </div>
+  </div>
+  <noscript>Enable JavaScript or run the offline Node CLI described in README.md.</noscript>
+  <div id="announce" class="sr" aria-live="polite" role="status"></div>
+  <p id="error" role="alert" hidden></p>
+  <div id="results" hidden>
+    <section aria-labelledby="decision" class="decision">
+      <span id="badge"></span>
+      <h2 id="decision"></h2>
+      <a href="#inspection" id="jump">See findings ↓</a>
+    </section>
+    <section class="map" aria-labelledby="mapTitle">
+      <div class="plot">
+        <div class="plotTitle"><h2 id="mapTitle">Split map</h2><span id="mapTotal"></span></div>
+        <div id="columns"></div>
+        <div id="paths" role="group" aria-label="Choose a connected set of records"></div>
+        <div class="caption"><span id="baseline"></span><button hidden id="next">Next sets</button></div>
+      </div>
+      <div class="trace" aria-live="polite" aria-atomic="true" id="trace"></div>
+    </section>
+    <div class="bottom">
+      <section id="inspection" aria-labelledby="checkTitle">
+        <h2 id="checkTitle">Other findings</h2>
+        <div id="issues"></div>
+        <button id="more" hidden>Show more findings</button>
+        <details id="coverage"><summary>Field coverage</summary><div id="fields"></div></details>
+      </section>
+      <aside aria-labelledby="exportTitle">
+        <h2 id="exportTitle">Export audit</h2>
+        <div id="downloads"></div>
+        <details><summary>Input SHA-256</summary><code id="hash"></code></details>
+        <p>Exports omit raw cell values. Records, links and hashes can still identify a dataset. Review before sharing.</p>
+      </aside>
+    </div>
+  </div>
+</main>
+<footer class="wrap"><span>BioData Passport <span id="version"></span></span><span>Metadata only. Use fictional, non-sensitive data.</span></footer>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <form method="dialog"><button aria-label="Close guide">Close</button></form>
+  <h2 id="guideTitle">CSV guide</h2>
+  <p>Use one row per sample, a comma delimiter and UTF-8 encoding. The first logical record is the header. Files stay in this browser tab.</p>
+  <h3>Five required fields</h3>
+  <p><code>sample_id</code> uniquely identifies a sample. Supply <code>batch_id</code>, <code>assay</code>, <code>unit</code> and <code>split</code>. Use train, validation or test.</p>
+  <h3>Link repeated observations</h3>
+  <p>Use <code>group_id</code>, <code>specimen_id</code>, <code>donor_id</code>, <code>subject_id</code>, <code>participant_id</code> or <code>patient_id</code> for fictional grouping keys. Give the same key only to related records. IDs are case-sensitive. Columns are separate namespaces.</p>
+  <p>Missing fields reduce what can be checked. Never upload identifiable or patient information. Limit 4 MiB, 20,000 data rows, 300,000 cells and 64 columns.</p>
+  <a href="examples/study.csv" download>Download the fictional example</a>
+</dialog>
+</body>
+</html>

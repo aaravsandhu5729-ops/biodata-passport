@@ -1,0 +1,20 @@
+{
+  "schema": "biodata-passport/manifest/1",
+  "version": "1.0.0",
+  "ruleset": "sample-sheet/1.0",
+  "input": {
+    "sha256": "bd1bbee2d9c70a5baa1128f45da396ab20655d69f83650eccb02f14383744f39",
+    "bytes": 1095
+  },
+  "status": "BLOCK",
+  "artifacts": {
+    "report.json": {
+      "sha256": "6e43cde8c2ac67903375b629abf2e155815080f7f9c888d32058267f4bfb645f",
+      "bytes": 4850
+    },
+    "dataset-card.md": {
+      "sha256": "0f165a017ac2f8e060c07183dd1b71c2218102ae3bac43897e5aeadb440ce9eb",
+      "bytes": 3314
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "biodata-passport",
+  "version": "1.0.0",
+  "description": "An offline sample-sheet audit, split-linkage explorer and dataset-card generator for ML projects.",
+  "private": true,
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "src/passport.js",
+  "bin": {
+    "biodata-passport": "cli.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node cli.js verify examples/study.csv --out examples/report"
+  },
+  "keywords": [
+    "bioinformatics",
+    "data-quality",
+    "dataset-cards",
+    "data-leakage",
+    "machine-learning"
+  ]
+}

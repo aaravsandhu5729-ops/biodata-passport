@@ -1,0 +1,24 @@
+# Research inputs and local exports stay outside version control.
+*.csv
+*.tsv
+*.xlsx
+*.jsonl
+*.parquet
+*.zip
+*.log
+report*.json
+manifest*.json
+dataset-card*.md
+!docs/manifest.schema.json
+data/
+private/
+runs/
+node_modules/
+.DS_Store
+.env*
+# Explicit, fictional, byte-stable examples shipped with the repository.
+!examples/study.csv
+!examples/reviewed.csv
+!examples/report/report.json
+!examples/report/manifest.json
+!examples/report/dataset-card.md
